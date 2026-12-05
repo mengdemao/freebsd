@@ -1900,8 +1900,10 @@ so_unsplice(struct socket *so, struct so_splice *sp,
 /*
  * Free socket upon release of the very last reference.
  */
-static void
-sofree(struct socket *so)
+#ifdef __Userspcace__
+static
+#endif /* __Userspcace__ */
+void sofree(struct socket *so)
 {
 	struct protosw *pr = so->so_proto;
 
