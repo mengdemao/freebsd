@@ -307,7 +307,7 @@ struct ip_fw_chain {
 	void		*valuestate;	/* runtime table value info */
 	int		*idxmap;	/* skipto array of rules */
 	void		**srvstate;	/* runtime service mappings */
-#if defined( __linux__ ) || defined( _WIN32 )
+#if !defined(__Userspace__) && (defined( __linux__ ) || defined( _WIN32 ))
 	spinlock_t rwmtx;
 #else
 	struct rmlock	rwmtx;
@@ -319,7 +319,7 @@ struct ip_fw_chain {
 	void		*ifcfg;		/* interface module data */
 	int		*idxmap_back;	/* standby skipto array of rules */
 	struct namedobj_instance	*srvmap; /* cfg name->number mappings */
-#if defined( __linux__ ) || defined( _WIN32 )
+#if !defined(__Userspace__) && (defined( __linux__ ) || defined( _WIN32 ))
 	spinlock_t uh_lock;
 #else
 	struct rwlock	uh_lock;	/* lock for upper half */
